@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "GarageStorage",
+    "slug": "garage-storage",
+    "scheme": "garagestorage",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.local.garagestorage"
+    },
+    "android": {
+      "package": "com.local.garagestorage"
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow GarageStorage to use your camera for barcode scanning and photos."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow GarageStorage to select item and box photos.",
+          "cameraPermission": "Allow GarageStorage to capture item and box photos."
+        }
+      ],
+      "expo-font",
+      "expo-audio",
+      "expo-asset"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+appId: host.exp.Exponent
+---
+- launchApp
+- evalScript: ${output.itemName = 'Maestro Item ' + Date.now()}
+- tapOn: "Add"
+- tapOn: "Add Item"
+- assertVisible: "Add Item"
+- tapOn: "Example: Red extension cable"
+- inputText: ${output.itemName}
+- tapOn: "Save Item"
+- assertVisible: ${output.itemName}
+- back
+- back
+- tapOn: "Find"
+- tapOn: "Try: red cable"
+- inputText: ${output.itemName}
+- tapOn: "Run Search"
+- assertVisible: ${output.itemName}

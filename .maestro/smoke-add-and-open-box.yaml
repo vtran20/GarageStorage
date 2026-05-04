@@ -1,0 +1,13 @@
+appId: host.exp.Exponent
+---
+- launchApp
+- evalScript: ${output.boxBarcode = 'BOX-' + Date.now()}
+- tapOn: "Add"
+- tapOn: "Add Box"
+- assertVisible: "Add Box"
+- tapOn: "Example: Box A-03"
+- inputText: "Maestro Box"
+- tapOn: "Scan or type box barcode"
+- inputText: ${output.boxBarcode}
+- tapOn: "Save Box"
+- assertVisible: "Contents (0)"

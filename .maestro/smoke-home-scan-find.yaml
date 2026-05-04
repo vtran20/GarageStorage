@@ -1,0 +1,8 @@
+appId: host.exp.Exponent
+---
+- launchApp
+- assertVisible: "GarageStorage"
+- tapOn: "Scan"
+- assertVisible: "Manual Barcode Entry"
+- tapOn: "Find"
+- assertVisible: "Run Search"

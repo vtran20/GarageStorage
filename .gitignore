@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Expo / React Native local state
+.expo/
+.expo-shared/
+expo-env.d.ts
+dist/
+web-build/
+
+# Native local artifacts and credentials
+.android/
+android/app/debug.keystore
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Build outputs and test artifacts
+coverage/
+*.lcov
+*.tsbuildinfo
+tmp/
+.tmp/
+
+# Logs
+*.log
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+pnpm-debug.log*
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Local runtime/tool outputs
+Library/
+.tools/maestro/*.json
+
+# OS/editor noise
+.DS_Store
+*.swp
+*.swo
