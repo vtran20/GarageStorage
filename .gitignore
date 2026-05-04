@@ -39,7 +39,10 @@ pnpm-debug.log*
 
 # Local runtime/tool outputs
 Library/
-.tools/maestro/*.json
+.tools/
+.maestro/deps/
+.maestro/tests/
+.maestro/*.json
 
 # OS/editor noise
 .DS_Store
