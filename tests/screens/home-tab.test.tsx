@@ -23,7 +23,7 @@ describe('Home tab', () => {
   it('renders dashboard heading and core quick actions', () => {
     render(<HomeTabScreen />);
 
-    expect(screen.getByText('GarageStorage')).toBeTruthy();
+    expect(screen.getByText('StowCue')).toBeTruthy();
     expect(screen.getByText('Scan Item')).toBeTruthy();
     expect(screen.getByText('Scan Location')).toBeTruthy();
     expect(screen.getByText('Find')).toBeTruthy();

@@ -7,9 +7,18 @@ node_modules/
 expo-env.d.ts
 dist/
 web-build/
+.eas/
+eas-build-*/
+local-builds/
 
 # Native local artifacts and credentials
 .android/
+.gradle/
+android/.gradle/
+android/build/
+android/app/build/
+ios/build/
+ios/Pods/
 android/app/debug.keystore
 *.jks
 *.keystore
@@ -17,6 +26,10 @@ android/app/debug.keystore
 *.p12
 *.key
 *.mobileprovision
+*.apk
+*.aab
+*.ipa
+*.xcarchive
 
 # Build outputs and test artifacts
 coverage/
@@ -44,7 +57,18 @@ Library/
 .maestro/tests/
 .maestro/*.json
 
+# IDE/editor local state
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
 # OS/editor noise
 .DS_Store
+._*
+Thumbs.db
+Desktop.ini
 *.swp
 *.swo

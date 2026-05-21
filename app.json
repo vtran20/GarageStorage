@@ -1,42 +1,64 @@
 {
   "expo": {
-    "name": "GarageStorage",
-    "slug": "garage-storage",
-    "scheme": "garagestorage",
+    "name": "StowCue",
+    "slug": "stowcue",
+    "scheme": "stowcue",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
     "assetBundlePatterns": [
       "**/*"
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.local.garagestorage"
+      "bundleIdentifier": "com.stowcue.storage",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
-      "package": "com.local.garagestorage"
+      "package": "com.stowcue.storage",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#123A38"
+      }
     },
     "web": {
-      "bundler": "metro"
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
+    },
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F7FAF8"
     },
     "plugins": [
       "expo-router",
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow GarageStorage to use your camera for barcode scanning and photos."
+          "cameraPermission": "Allow StowCue to use your camera to scan barcodes and capture item or location photos."
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow GarageStorage to select item and box photos.",
-          "cameraPermission": "Allow GarageStorage to capture item and box photos."
+          "photosPermission": "Allow StowCue to select item and location photos.",
+          "cameraPermission": "Allow StowCue to capture item and location photos.",
+          "microphonePermission": false
         }
       ],
       "expo-font",
       "expo-audio",
       "expo-asset"
-    ]
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "edb9137d-4486-4793-9b21-f63acdcaf7f2"
+      }
+    },
+    "owner": "vuktx"
   }
 }

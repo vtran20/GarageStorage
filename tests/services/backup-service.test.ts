@@ -87,7 +87,7 @@ describe('backup-service', () => {
 
     const outputUri = await exportBackupToJsonAndShare();
 
-    expect(outputUri).toContain('garage-storage-backup-');
+    expect(outputUri).toContain('stowcue-backup-');
     expect(mockedFileSystem.writeAsStringAsync).toHaveBeenCalledTimes(1);
 
     const rawPayload = mockedFileSystem.writeAsStringAsync.mock.calls[0]?.[1];

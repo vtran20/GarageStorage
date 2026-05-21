@@ -49,14 +49,14 @@ export async function exportBackupToJsonAndShare(): Promise<string> {
     settings
   };
 
-  const outputUri = `${FileSystem.documentDirectory}garage-storage-backup-${timestampToken()}.json`;
+  const outputUri = `${FileSystem.documentDirectory}stowcue-backup-${timestampToken()}.json`;
   await FileSystem.writeAsStringAsync(outputUri, JSON.stringify(payload, null, 2), {
     encoding: FileSystem.EncodingType.UTF8
   });
 
   if (await Sharing.isAvailableAsync()) {
     await Sharing.shareAsync(outputUri, {
-      dialogTitle: 'Share garage storage backup'
+      dialogTitle: 'Share StowCue backup'
     });
   }
 

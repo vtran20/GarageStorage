@@ -24,7 +24,7 @@ export default function HomeTabScreen() {
   return (
     <ScreenContainer withTabPadding>
       <SectionHeading
-        title="GarageStorage"
+        title="StowCue"
         right={<HeaderHelpButton title={PAGE_HELP.home.title} message={PAGE_HELP.home.message} />}
       />
 

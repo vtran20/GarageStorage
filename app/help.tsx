@@ -36,7 +36,7 @@ export default function HelpScreen() {
   return (
     <ScreenContainer>
       <SectionHeading
-        title="How to Use GarageStorage"
+        title="How to Use StowCue"
         right={<HeaderHelpButton title={PAGE_HELP.help.title} message={PAGE_HELP.help.message} />}
       />
 
