@@ -1,4 +1,5 @@
-import { Image, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
+import { StoredPhotoImage } from '@/components/stored-photo-image';
 import { ItemEntity } from '@/types/entities';
 import { colors, radii, spacing, typography } from '@/theme';
 
@@ -29,7 +30,11 @@ export function ItemListRow({ item, onPress, subtitle, detail, badgeLabel }: Ite
       })}
     >
       {item.photoUri ? (
-        <Image source={{ uri: item.photoUri }} style={{ width: 56, height: 56, borderRadius: radii.md }} />
+        <StoredPhotoImage
+          photoUri={item.photoUri}
+          fallbackText="No photo"
+          style={{ width: 56, height: 56, borderRadius: radii.md }}
+        />
       ) : (
         <View
           style={{

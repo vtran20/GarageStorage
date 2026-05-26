@@ -1,0 +1,7 @@
+interface:
+  display_name: "StowCue TestFlight"
+  short_description: "Build and submit StowCue iOS betas"
+  brand_color: "#123A38"
+  default_prompt: "Use $stowcue-testflight to create a new StowCue TestFlight build."
+policy:
+  allow_implicit_invocation: true

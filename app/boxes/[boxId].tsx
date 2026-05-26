@@ -1,11 +1,12 @@
 import { useCallback, useState } from 'react';
-import { Alert, Image, Text, View } from 'react-native';
+import { Alert, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { ActionButton } from '@/components/action-button';
 import { EmptyState } from '@/components/empty-state';
 import { HeaderHelpButton } from '@/components/navigation/header-help-button';
 import { ItemListRow } from '@/components/item-list-row';
 import { ScreenContainer } from '@/components/screen-container';
+import { StoredPhotoImage } from '@/components/stored-photo-image';
 import { ElevatedCard } from '@/components/ui/elevated-card';
 import { DetailInfoRow } from '@/components/ui/detail-info-row';
 import { SectionHeading } from '@/components/ui/section-heading';
@@ -70,8 +71,9 @@ export default function BoxDetailScreen() {
       ) : null}
 
       {box.photoUri ? (
-        <Image
-          source={{ uri: box.photoUri }}
+        <StoredPhotoImage
+          photoUri={box.photoUri}
+          fallbackText="No photo"
           style={{ width: '100%', height: 230, borderRadius: radii.xl, backgroundColor: colors.surfaceMuted }}
         />
       ) : null}

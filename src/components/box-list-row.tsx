@@ -1,4 +1,5 @@
-import { Image, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
+import { StoredPhotoImage } from '@/components/stored-photo-image';
 import { BoxEntity } from '@/types/entities';
 import { colors, radii, spacing, typography } from '@/theme';
 
@@ -27,7 +28,11 @@ export function BoxListRow({ box, itemCount, onPress }: BoxListRowProps) {
       })}
     >
       {box.photoUri ? (
-        <Image source={{ uri: box.photoUri }} style={{ width: 56, height: 56, borderRadius: radii.md }} />
+        <StoredPhotoImage
+          photoUri={box.photoUri}
+          fallbackText="No photo"
+          style={{ width: 56, height: 56, borderRadius: radii.md }}
+        />
       ) : (
         <View
           style={{

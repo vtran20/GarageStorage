@@ -2,6 +2,7 @@ import { db } from '@/database/sqlite';
 import { assignItemToBox } from '@/repositories/item-locations-repository';
 import { DuplicateBarcodeError } from '@/repositories/errors';
 import { setLastUsedBoxId } from '@/repositories/settings-repository';
+import { deleteStoredPhoto } from '@/services/image-service';
 import {
   BoxEntity,
   ItemEntity,
@@ -402,6 +403,10 @@ export async function updateItem(itemId: string, input: SaveItemInput): Promise<
     throw error;
   }
 
+  if (existing.item.photoUri !== updated.photoUri) {
+    await deleteStoredPhoto(existing.item.photoUri);
+  }
+
   if (input.initialBoxId) {
     await assignItemToBox({
       itemId,
@@ -415,5 +420,10 @@ export async function updateItem(itemId: string, input: SaveItemInput): Promise<
 }
 
 export async function deleteItem(itemId: string): Promise<void> {
+  const existing = await db.getFirstAsync<{ photo_uri: string | null }>(
+    'SELECT photo_uri FROM items WHERE id = ? LIMIT 1;',
+    itemId
+  );
   await db.runAsync('DELETE FROM items WHERE id = ?;', itemId);
+  await deleteStoredPhoto(existing?.photo_uri);
 }

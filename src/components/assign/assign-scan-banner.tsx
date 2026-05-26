@@ -1,4 +1,5 @@
-import { Image, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
+import { StoredPhotoImage } from '@/components/stored-photo-image';
 import { colors, radii, spacing, typography } from '@/theme';
 
 interface AssignScanBannerProps {
@@ -22,8 +23,9 @@ export function AssignScanBanner({ itemName, itemBarcode, itemPhotoUri = null, o
     >
       <View style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center' }}>
         {itemPhotoUri ? (
-          <Image
-            source={{ uri: itemPhotoUri }}
+          <StoredPhotoImage
+            photoUri={itemPhotoUri}
+            fallbackText="No photo"
             style={{
               width: 54,
               height: 54,

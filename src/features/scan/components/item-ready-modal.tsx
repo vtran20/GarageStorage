@@ -1,6 +1,7 @@
-import { Image, Modal, Pressable, Text, View } from 'react-native';
+import { Modal, Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { ActionButton } from '@/components/action-button';
+import { StoredPhotoImage } from '@/components/stored-photo-image';
 import { AssignSelectedItem } from '@/hooks/use-assign-scan-session';
 import { colors, radii, spacing, typography } from '@/theme';
 
@@ -63,8 +64,9 @@ export function ItemReadyModal({ visible, selectedItem, onClose }: ItemReadyModa
           {selectedItem ? (
             <View style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center' }}>
               {selectedItem.photoUri ? (
-                <Image
-                  source={{ uri: selectedItem.photoUri }}
+                <StoredPhotoImage
+                  photoUri={selectedItem.photoUri}
+                  fallbackText="No photo"
                   style={{
                     width: 62,
                     height: 62,

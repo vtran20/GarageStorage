@@ -16,6 +16,8 @@ Detailed entries live in `docs/changes/`.
 
 | Date | Change | Area | Entry |
 |---|---|---|---|
+| 2026-05-23 | Added App Store and Google Play ASO metadata strategy plus store metadata validation in release preflight | Store metadata, ASO, release tooling | [2026-05-23-store-listing-aso-metadata](./changes/2026-05-23-store-listing-aso-metadata.md) |
+| 2026-05-23 | Added StowCue TestFlight release automation, project agent rules, and reusable runbook/skill | Release tooling, project process, TestFlight | [2026-05-23-testflight-release-automation](./changes/2026-05-23-testflight-release-automation.md) |
 | 2026-05-17 | Prepared StowCue App Store registration, TestFlight EAS config, public bundle ID, and store metadata | Release tooling, App Store metadata, branding | [2026-05-17-stowcue-app-store-registration](./changes/2026-05-17-stowcue-app-store-registration.md) |
 | 2026-04-23 | Reliability hardening pass: strict backup schema checks, modular scan UI, explicit ActionButton icon contract, and new repository/service tests | Data safety, scan UX, UI architecture, test coverage | [2026-04-23-reliability-hardening-review-recommendations](./changes/2026-04-23-reliability-hardening-review-recommendations.md) |
 | 2026-04-23 | Phase 6 keyboard polish + QA hardening: return-key submit for Find and scan quick-create, plus refreshed regression/review checklists | UX polish, accessibility, quality process | [2026-04-23-phase6-keyboard-polish-and-qa-hardening](./changes/2026-04-23-phase6-keyboard-polish-and-qa-hardening.md) |

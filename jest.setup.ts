@@ -35,6 +35,15 @@ jest.mock('@expo/vector-icons', () => {
   };
 });
 
+jest.mock('expo-image-manipulator', () => ({
+  SaveFormat: { JPEG: 'jpeg' },
+  manipulateAsync: jest.fn(async () => ({
+    uri: 'file://cache/optimized.jpg',
+    width: 1024,
+    height: 768
+  }))
+}));
+
 beforeEach(() => {
   jest.clearAllMocks();
 });

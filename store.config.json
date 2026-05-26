@@ -1,0 +1,37 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "copyright": "2026 StowCue",
+    "categories": ["UTILITIES", "PRODUCTIVITY"],
+    "info": {
+      "en-US": {
+        "title": "StowCue Storage Finder",
+        "subtitle": "Garage & Food Organizer",
+        "description": "StowCue Storage Finder is a private, local-first organizer for garage storage, home inventory, pantry items, and food management.\n\nUse barcode scanning and simple search to find what is in each box, bin, shelf, closet, or pantry location. Track item photos, notes, aliases, tags, quantities, and expiration dates without creating an account.\n\nKey features:\n- Find garage storage, boxes, bins, shelves, closets, and pantry locations.\n- Scan item or location barcodes to open the right record quickly.\n- Manage household inventory with item photos, aliases, tags, and notes.\n- Track food stock, pantry quantities, and expiration dates.\n- Store one item in multiple locations and choose a primary location.\n- Export and import local JSON backups when you want to move or share data.\n\nStowCue is designed to be local-first. There is no account, no cloud sync, no ads, and no analytics in the current app.",
+        "keywords": ["pantry,inventory,boxes,bins,labels,barcode,shelf,home,closet,item,locator,stock,expiry,manage"],
+        "releaseNotes": "Initial TestFlight build for StowCue.\n\n- Scan item and location barcodes.\n- Create locations and items with photos, notes, tags, and aliases.\n- Find stored items by scan or search.\n- Track food quantities and expiration dates.\n- Export and import local JSON backups.",
+        "promoText": "Garage storage, pantry inventory, barcode search, and food management in one private local-first organizer.",
+        "privacyPolicyUrl": "https://stowcue.com/privacy",
+        "supportUrl": "https://stowcue.com/support",
+        "marketingUrl": "https://stowcue.com"
+      }
+    },
+    "advisory": {
+      "alcoholTobaccoOrDrugUseOrReferences": "NONE",
+      "gamblingSimulated": "NONE",
+      "medicalOrTreatmentInformation": "NONE",
+      "profanityOrCrudeHumor": "NONE",
+      "sexualContentGraphicAndNudity": "NONE",
+      "sexualContentOrNudity": "NONE",
+      "horrorOrFearThemes": "NONE",
+      "matureOrSuggestiveThemes": "NONE",
+      "violenceCartoonOrFantasy": "NONE",
+      "violenceRealistic": "NONE",
+      "violenceRealisticProlongedGraphicOrSadistic": "NONE",
+      "contests": "NONE",
+      "gambling": false,
+      "unrestrictedWebAccess": false,
+      "seventeenPlus": false
+    }
+  }
+}

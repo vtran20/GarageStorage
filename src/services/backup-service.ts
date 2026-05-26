@@ -3,10 +3,22 @@ import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 import { CURRENT_SCHEMA_VERSION } from '@/database/migrations';
 import { db } from '@/database/sqlite';
+import {
+  getStoredPhotoDirectoryUri,
+  isStoredPhotoPath,
+  resolveStoredPhotoUri
+} from '@/services/image-service';
+
+interface BackupPhotoAsset {
+  path: string;
+  mimeType: 'image/jpeg';
+  base64: string;
+}
 
 interface BackupPayload {
   schemaVersion: number;
   exportedAt: string;
+  photos?: BackupPhotoAsset[];
   boxes: unknown[];
   items: unknown[];
   itemLocations: unknown[];
@@ -22,6 +34,85 @@ function timestampToken(): string {
   return new Date().toISOString().replace(/[:.]/g, '-');
 }
 
+function getPhotoPaths(rows: unknown[]): string[] {
+  const paths = new Set<string>();
+
+  for (const row of rows) {
+    if (!isObject(row)) {
+      continue;
+    }
+
+    const photoUri = row.photo_uri;
+    if (typeof photoUri === 'string' && isStoredPhotoPath(photoUri)) {
+      paths.add(photoUri);
+    }
+  }
+
+  return [...paths];
+}
+
+async function createPhotoAssets(rowsWithPhotos: unknown[][]): Promise<BackupPhotoAsset[]> {
+  const paths = new Set(rowsWithPhotos.flatMap(getPhotoPaths));
+  const photos: BackupPhotoAsset[] = [];
+
+  for (const path of paths) {
+    const sourceUri = resolveStoredPhotoUri(path);
+    if (!sourceUri) {
+      continue;
+    }
+
+    try {
+      const base64 = await FileSystem.readAsStringAsync(sourceUri, {
+        encoding: FileSystem.EncodingType.Base64
+      });
+      photos.push({
+        path,
+        mimeType: 'image/jpeg',
+        base64
+      });
+    } catch (error) {
+      // Keep backup usable when an old or deleted photo path is already broken.
+    }
+  }
+
+  return photos;
+}
+
+function validatePhotoAsset(value: unknown): value is BackupPhotoAsset {
+  if (!isObject(value)) {
+    return false;
+  }
+
+  return typeof value.path === 'string'
+    && isStoredPhotoPath(value.path)
+    && value.path.endsWith('.jpg')
+    && value.mimeType === 'image/jpeg'
+    && typeof value.base64 === 'string';
+}
+
+async function restorePhotoAssets(photos: unknown): Promise<void> {
+  if (!Array.isArray(photos) || photos.length === 0) {
+    return;
+  }
+
+  await FileSystem.makeDirectoryAsync(getStoredPhotoDirectoryUri(), { intermediates: true });
+
+  for (const photo of photos) {
+    if (!validatePhotoAsset(photo)) {
+      continue;
+    }
+
+    const destinationUri = resolveStoredPhotoUri(photo.path);
+    if (!destinationUri) {
+      continue;
+    }
+
+    await FileSystem.writeAsStringAsync(destinationUri, photo.base64, {
+      encoding: FileSystem.EncodingType.Base64
+    });
+  }
+}
+
 export async function exportBackupToJsonAndShare(): Promise<string> {
   const [boxes, items, itemLocations, foodProfiles, foodBatches, itemAliases, itemTags, recentSearches, settings] = await Promise.all([
     db.getAllAsync('SELECT * FROM boxes;'),
@@ -34,10 +125,12 @@ export async function exportBackupToJsonAndShare(): Promise<string> {
     db.getAllAsync('SELECT * FROM recent_searches;'),
     db.getAllAsync('SELECT * FROM settings;')
   ]);
+  const photos = await createPhotoAssets([boxes, items]);
 
   const payload: BackupPayload = {
     schemaVersion: CURRENT_SCHEMA_VERSION,
     exportedAt: new Date().toISOString(),
+    photos,
     boxes,
     items,
     itemLocations,
@@ -81,6 +174,7 @@ function validateBackupPayload(payload: unknown): payload is BackupPayload {
     && Array.isArray(payload.itemTags)
     && Array.isArray(payload.recentSearches)
     && Array.isArray(payload.settings)
+    && (payload.photos === undefined || Array.isArray(payload.photos))
     && typeof payload.schemaVersion === 'number';
 }
 
@@ -287,5 +381,6 @@ export async function importBackupFromPicker(): Promise<void> {
     );
   }
 
+  await restorePhotoAssets(parsed.photos);
   await wipeAndImport(parsed);
 }

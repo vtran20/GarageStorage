@@ -4,6 +4,7 @@ import { createId } from '@/utils/id';
 import { normalizeBarcode } from '@/utils/text';
 import { BoxEntity } from '@/types/entities';
 import { DuplicateBarcodeError } from '@/repositories/errors';
+import { deleteStoredPhoto } from '@/services/image-service';
 
 interface BoxRow {
   id: string;
@@ -152,11 +153,20 @@ export async function updateBox(id: string, input: SaveBoxInput): Promise<BoxEnt
     id
   );
 
+  if (existing.photoUri !== updated.photoUri) {
+    await deleteStoredPhoto(existing.photoUri);
+  }
+
   return updated;
 }
 
 export async function deleteBox(id: string): Promise<void> {
+  const existing = await db.getFirstAsync<{ photo_uri: string | null }>(
+    'SELECT photo_uri FROM boxes WHERE id = ? LIMIT 1;',
+    id
+  );
   await db.runAsync('DELETE FROM boxes WHERE id = ?;', id);
+  await deleteStoredPhoto(existing?.photo_uri);
 }
 
 export async function countItemsForBox(boxId: string): Promise<number> {

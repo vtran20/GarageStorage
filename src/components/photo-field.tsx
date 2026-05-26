@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Alert, Image, Pressable, Text, View } from 'react-native';
+import { Alert, Pressable, Text, View } from 'react-native';
 import { ActionButton } from '@/components/action-button';
+import { StoredPhotoImage } from '@/components/stored-photo-image';
 import { ElevatedCard } from '@/components/ui/elevated-card';
 import { colors, radii, spacing, typography } from '@/theme';
 import { captureImageWithCamera, pickImageFromLibrary } from '@/services/image-service';
@@ -41,8 +42,9 @@ export function PhotoField({ label, photoUri, onChange }: PhotoFieldProps) {
       </Text>
 
       {photoUri ? (
-        <Image
-          source={{ uri: photoUri }}
+        <StoredPhotoImage
+          photoUri={photoUri}
+          fallbackText="No photo"
           style={{
             width: '100%',
             height: 200,

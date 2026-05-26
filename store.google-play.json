@@ -1,0 +1,32 @@
+{
+  "configVersion": 0,
+  "googlePlay": {
+    "defaultLocale": "en-US",
+    "packageName": "com.stowcue.storage",
+    "category": "PRODUCTIVITY",
+    "tagCandidates": [
+      "Inventory",
+      "Home organization",
+      "Productivity",
+      "Food management",
+      "Barcode scanner"
+    ],
+    "searchTargets": [
+      "garage storage",
+      "storage organizer",
+      "home inventory",
+      "box organizer",
+      "pantry inventory",
+      "food management",
+      "food expiration tracker",
+      "barcode inventory"
+    ],
+    "listing": {
+      "en-US": {
+        "title": "StowCue Storage Finder",
+        "shortDescription": "Find boxes, pantry items, and household storage fast.",
+        "fullDescription": "StowCue Storage Finder helps you manage garage storage, home inventory, pantry items, and food stock without creating an account.\n\nUse StowCue when you need to remember which box, bin, shelf, closet, garage area, or pantry location contains an item. Scan item barcodes, scan location barcodes, or search by name, notes, aliases, and tags.\n\nWhat you can do with StowCue:\n- Organize garage storage, closets, shelves, bins, and household locations.\n- Create item records with photos, notes, aliases, tags, and optional barcodes.\n- Scan a location barcode to see what is stored there.\n- Scan an item barcode to find its storage location.\n- Track food inventory, pantry quantities, and expiration dates.\n- Store one item in multiple locations and mark a primary location.\n- Export and import local JSON backups when you want to move or share data.\n\nStowCue is local-first. Your storage list, item photos, barcodes, food records, and backup files stay on your device unless you choose to export or share them."
+      }
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Alert, Image, Text, View } from 'react-native';
+import { Alert, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { ActionButton } from '@/components/action-button';
 import { EmptyState } from '@/components/empty-state';
@@ -7,6 +7,7 @@ import { HeaderHelpButton } from '@/components/navigation/header-help-button';
 import { ItemLocationsCard } from '@/components/item/item-locations-card';
 import { ScreenContainer } from '@/components/screen-container';
 import { ElevatedCard } from '@/components/ui/elevated-card';
+import { StoredPhotoImage } from '@/components/stored-photo-image';
 import { DetailInfoRow } from '@/components/ui/detail-info-row';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { PAGE_HELP } from '@/content/page-help';
@@ -64,8 +65,9 @@ export default function ItemDetailScreen() {
 
         <View style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'center' }}>
           {item.photoUri ? (
-            <Image
-              source={{ uri: item.photoUri }}
+            <StoredPhotoImage
+              photoUri={item.photoUri}
+              fallbackText="No photo"
               style={{ width: 90, height: 90, borderRadius: radii.lg, backgroundColor: colors.surfaceMuted }}
             />
           ) : (

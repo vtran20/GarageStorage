@@ -7,11 +7,21 @@ jest.mock('@/database/sqlite', () => ({
   }
 }));
 
+jest.mock('@/services/image-service', () => ({
+  deleteStoredPhoto: jest.fn(async () => undefined)
+}));
+
 import { db } from '@/database/sqlite';
-import { listItemWorkspaceSummaries } from '@/repositories/items-repository';
+import { deleteStoredPhoto } from '@/services/image-service';
+import {
+  deleteItem,
+  listItemWorkspaceSummaries,
+  updateItem
+} from '@/repositories/items-repository';
 
 describe('items-repository', () => {
   const mockedDb = db as jest.Mocked<typeof db>;
+  const mockedDeleteStoredPhoto = deleteStoredPhoto as jest.MockedFunction<typeof deleteStoredPhoto>;
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -61,5 +71,39 @@ describe('items-repository', () => {
         isFood: true
       }
     ]);
+  });
+
+  it('deletes the previous stored photo after replacing an item photo', async () => {
+    mockedDb.getFirstAsync.mockResolvedValueOnce({
+      id: 'item_1',
+      name: 'Cable',
+      barcode: null,
+      photo_uri: 'photos/old.jpg',
+      notes: null,
+      created_at: '2026-04-23T00:00:00.000Z',
+      updated_at: '2026-04-23T00:00:00.000Z'
+    });
+
+    await updateItem('item_1', {
+      name: 'Cable',
+      barcode: null,
+      photoUri: 'photos/new.jpg',
+      notes: null,
+      initialBoxId: null,
+      aliases: [],
+      tags: []
+    });
+
+    expect(mockedDeleteStoredPhoto).toHaveBeenCalledWith('photos/old.jpg');
+    expect(mockedDeleteStoredPhoto).not.toHaveBeenCalledWith('photos/new.jpg');
+  });
+
+  it('deletes the stored photo when deleting an item', async () => {
+    mockedDb.getFirstAsync.mockResolvedValueOnce({ photo_uri: 'photos/item.jpg' });
+
+    await deleteItem('item_1');
+
+    expect(mockedDb.runAsync).toHaveBeenCalledWith('DELETE FROM items WHERE id = ?;', 'item_1');
+    expect(mockedDeleteStoredPhoto).toHaveBeenCalledWith('photos/item.jpg');
   });
 });
